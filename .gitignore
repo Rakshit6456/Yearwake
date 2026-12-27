@@ -1,0 +1,12 @@
+node_modules
+.claude
+.vercel
+.env*
+promo
+.next
+next-env.d.ts
+*.tsbuildinfo
+# Never commit personal location history
+Timeline*.json
+location-history*.json
+Records.json
