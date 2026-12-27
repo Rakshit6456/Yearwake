@@ -2,6 +2,8 @@
 
 **See the trail your year leaves.** Yearwake turns a Google Maps Timeline export into an interactive map and a short film of your year, entirely in your browser. No account, no API key, no upload.
 
+**Try it: [yearwake.pages.dev](https://yearwake.pages.dev)**
+
 ![Yearwake replaying a fictional sample year](src/app/opengraph-image.jpg)
 
 - **Year Replay:** a cinematic run through your year, ending on your totals
@@ -82,13 +84,13 @@ For the fastest version: `npm run build && npm start`.
 
 ## Put it online
 
-Yearwake builds to plain files in `out/`, with no server and no secrets. It is set up for Cloudflare Workers:
+Yearwake builds to plain files in `out/`, with no server and no secrets. The live site runs on Cloudflare Pages:
 
-1. In Cloudflare, create a Worker from this GitHub repository and name it `yearwake`.
-2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
-3. Add a build variable `NEXT_PUBLIC_SITE_URL` with your site's full address, then redeploy. Link previews need it.
+1. In Cloudflare, create a Pages project from this GitHub repository.
+2. Framework preset: None. Build command: `npm run build`. Build output directory: `out`.
+3. Add a variable `NEXT_PUBLIC_SITE_URL` with your site's full address. Link previews need it.
 
-Or deploy from your computer with `npm run deploy`. On another host, serve `out/` and make sure it sends the headers in `public/_headers`: they are what stops the page contacting anywhere else.
+It also deploys as a Cloudflare Worker with `npm run deploy`. On another host, serve `out/` and make sure it sends the headers in `public/_headers`: they are what stops the page contacting anywhere else.
 
 Never commit your own export. `.gitignore` covers the usual file names, but not renamed ones.
 
