@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yearwake",
+  "compatibility_date": "2026-12-01",
+  // Static files only: no Worker code runs, so there is nothing that could receive a timeline.
+  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+}

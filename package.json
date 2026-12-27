@@ -6,13 +6,14 @@
   "scripts": {
     "dev": "next dev -H localhost",
     "build": "next build",
-    "start": "next start -H localhost",
+    "start": "wrangler dev --ip localhost --port 3001",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build:cities": "node scripts/build-cities.mjs",
     "build:sample": "node scripts/build-sample.mjs",
     "postinstall": "node -e \"require('fs').copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre/maplibre-gl-worker.mjs')\"",
-    "record": "node scripts/record.mjs promo"
+    "record": "node scripts/record.mjs promo",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",
@@ -35,7 +36,8 @@
     "playwright-core": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
   "license": "MIT",
   "description": "Replay your Google Maps Timeline as a film, privately in your browser."

@@ -67,7 +67,7 @@ For the fastest version: `npm run build && npm start`.
 ## Privacy
 
 - Files are parsed in a Web Worker in the tab. There is no backend and no upload.
-- A Content-Security-Policy in `next.config.ts` lets the page contact only itself and the map tile server.
+- A Content-Security-Policy in `public/_headers` lets the page contact only itself and the map tile server.
 - The tile server (OpenFreeMap) sees which map areas you view, as with any online map.
 - Nothing is stored unless you tick "Keep a copy in this browser". Names you give places are kept in local storage. "Clear data" removes both.
 
@@ -82,7 +82,13 @@ For the fastest version: `npm run build && npm start`.
 
 ## Put it online
 
-It is a standard Next.js app with no backend or secrets, so any Next.js host works. On Vercel, import the repository and deploy. Elsewhere, set `NEXT_PUBLIC_SITE_URL` to your address so link previews work. The app must be served by Next.js, or by a host that sends the headers in `next.config.ts`, for the network lockdown to apply.
+Yearwake builds to plain files in `out/`, with no server and no secrets. It is set up for Cloudflare Workers:
+
+1. In Cloudflare, create a Worker from this GitHub repository and name it `yearwake`.
+2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+3. Add a build variable `NEXT_PUBLIC_SITE_URL` with your site's full address, then redeploy. Link previews need it.
+
+Or deploy from your computer with `npm run deploy`. On another host, serve `out/` and make sure it sends the headers in `public/_headers`: they are what stops the page contacting anywhere else.
 
 Never commit your own export. `.gitignore` covers the usual file names, but not renamed ones.
 

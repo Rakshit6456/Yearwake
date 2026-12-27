@@ -10,3 +10,6 @@ next-env.d.ts
 Timeline*.json
 location-history*.json
 Records.json
+out
+.wrangler
+.dev.vars*
